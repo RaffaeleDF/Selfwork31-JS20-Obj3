@@ -9,8 +9,6 @@ let bowling = {
   // Crea 10 punteggi casuali per ogni giocatore
   creaPunteggi: function () {
     this.players.forEach(function (player) {
-      player.scores = [];
-
       for (let i = 0; i < 10; i++) {
         let punteggio = Math.floor(Math.random() * 10) + 1;
         player.scores.push(punteggio);
@@ -20,14 +18,10 @@ let bowling = {
 
   // Trova il punteggio finale di ogni giocatore
   trovaPunteggioFinale: function () {
-    this.players.forEach(function (player) {
-      let somma = 0;
-
-      player.scores.forEach(function (score) {
-        somma += score;
-      });
-
-      player.finalScore = somma;
+  this.players.forEach(function (player) {
+    player.finalScore = player.scores.reduce(function (somma, score) {
+      return somma + score;
+      }, 0);
     });
   },
 
